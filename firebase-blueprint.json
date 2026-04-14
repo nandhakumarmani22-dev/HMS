@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Base user entity for Patients, Doctors, and Admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["patient", "doctor", "admin"] },
+        "specialization": { "type": "string", "description": "Only for doctors" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "PatientProfile": {
+      "title": "Patient Profile",
+      "description": "Extended profile for patients.",
+      "type": "object",
+      "properties": {
+        "age": { "type": "number" },
+        "gender": { "type": "string" },
+        "medicalHistory": { "type": "array", "items": { "type": "string" } },
+        "therapySessions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Hospital appointment record.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "dateTime": { "type": "string", "format": "date-time" },
+        "type": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "paymentReference": { "type": "string" }
+      },
+      "required": ["patientId", "doctorId", "dateTime", "status"]
+    },
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "Hospital supply item.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "stock": { "type": "number" },
+        "unit": { "type": "string" },
+        "minStock": { "type": "number" },
+        "price": { "type": "number" },
+        "status": { "type": "string", "enum": ["In Stock", "Low Stock", "Critical"] }
+      },
+      "required": ["name", "stock", "minStock"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Billing record.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Paid", "Pending", "Overdue"] },
+        "method": { "type": "string" }
+      },
+      "required": ["patientId", "amount", "status"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Message between patient and doctor.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "receiverId", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles and roles."
+    },
+    "/patients/{uid}": {
+      "schema": "PatientProfile",
+      "description": "Detailed patient medical data."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Appointment bookings."
+    },
+    "/inventory/{itemId}": {
+      "schema": "InventoryItem",
+      "description": "Hospital inventory."
+    },
+    "/billing/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Billing records."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages within a chat session."
+    }
+  }
+}

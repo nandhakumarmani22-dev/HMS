@@ -1,0 +1,9 @@
+{
+  "name": "Healix",
+  "description": "A comprehensive Hospital Management System with real-time appointments, inventory tracking, billing, and an AI-powered 3D virtual doctor.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}

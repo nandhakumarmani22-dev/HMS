@@ -1,11 +1,15 @@
-<div align="center">
+# Healix - Hospital Management System
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+## Features
+- **Patient Records**: Digital medical records with manual entry.
+- **Appointments**: Real-time booking and scheduling.
+- **Inventory**: Real-time tracking of hospital supplies.
+- **Billing**: Automated invoicing and payment tracking.
+- **AI Chatbot**: 3D Virtual Doctor for symptom analysis.
+- **Analytics**: Dashboard with hospital performance metrics.
 
-  <h1>Built with AI Studio</h2>
-
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Tech Stack
+- **Frontend**: React, Vite, Tailwind CSS, Framer Motion.
+- **Backend**: Firebase (Auth, Firestore), Express (API Proxy).
+- **AI**: Google Gemini API.
+- **3D**: Three.js, React Three Fiber.
